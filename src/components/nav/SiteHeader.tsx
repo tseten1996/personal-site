@@ -2,10 +2,12 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring } from "motion/react";
+import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from "motion/react";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 import { navItems, sectionIds, site } from "@/content/site";
 import { useActiveSection } from "@/lib/useActiveSection";
 import { useHeaderTone } from "@/lib/useHeaderTone";
+import { withBase } from "@/lib/paths";
 import { ease } from "@/lib/motion";
 
 export function SiteHeader() {
@@ -58,7 +60,7 @@ export function SiteHeader() {
   return (
     <>
       <a
-        href="#work"
+        href={withBase("/#work")}
         className="sr-only focus:not-sr-only focus:fixed focus:left-5 focus:top-5 focus:z-[80] focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-paper"
       >
         Skip to content
@@ -98,7 +100,7 @@ export function SiteHeader() {
                 return (
                   <a
                     key={item.href}
-                    href={item.href}
+                    href={withBase(`/${item.href}`)}
                     aria-current={isActive ? "true" : undefined}
                     className={`relative px-3 py-2 text-[0.8125rem] tracking-[-0.01em] transition-colors duration-300 ${
                       isActive ? t.fg : `${t.muted} ${t.hover}`
@@ -198,7 +200,7 @@ export function SiteHeader() {
                     className="border-b border-line"
                   >
                     <a
-                      href={item.href}
+                      href={withBase(`/${item.href}`)}
                       onClick={() => setOpen(false)}
                       className="flex items-baseline justify-between py-5"
                     >

@@ -43,8 +43,11 @@ export const focusAreas: Focus[] = [
     title: "Platform and delivery",
     statement: "A gate that fails the build is worth more than a dashboard nobody opens.",
     body: "Pipelines that enforce rather than report — dependency and static analysis in the critical path, migrations that only move forward, and deployment cycles short enough that shipping stops being an event.",
-    evidence: "GitHub Actions, JFrog X-Ray, SonarCloud · Arch Capital",
-    evidenceLinks: [{ label: "Experience", href: "/#experience" }],
+    evidence: "Arch Capital · Casewright Studio",
+    evidenceLinks: [
+      { label: "Experience", href: "/#experience" },
+      { label: "Casewright Studio case study", href: "/work/casewright-studio/" },
+    ],
     tools: ["GitHub Actions", "Docker", "AWS", "JFrog X-Ray", "SonarCloud", "Liquibase / Flyway"],
   },
   {

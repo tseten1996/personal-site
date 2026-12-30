@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 import { MaskReveal } from "@/components/ui/MaskReveal";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { site } from "@/content/site";
-import { projects } from "@/content/projects";
+import type { Project } from "@/content/projects";
 import { headline, heroLede, heroRail } from "@/content/about";
 import { ease } from "@/lib/motion";
 
@@ -16,12 +17,14 @@ import { ease } from "@/lib/motion";
  */
 const T = { eyebrow: 0.08, line: 0.16, lede: 0.42, cta: 0.52, index: 0.6, rail: 0.72 };
 
-export function Hero() {
+type Entry = Pick<Project, "slug" | "name" | "index" | "kicker">;
+
+export function Hero({ index }: { index: Entry[] }) {
   const reduced = useReducedMotion();
 
   const fade = (delay: number) =>
     reduced
-      ? {}
+      ? { animate: { opacity: 1, y: 0 }, transition: { duration: 0 } }
       : {
           initial: { opacity: 0, y: 12 },
           animate: { opacity: 1, y: 0 },
@@ -31,8 +34,8 @@ export function Hero() {
   return (
     <section className="relative pt-32 sm:pt-40 lg:pt-48" aria-labelledby="intro-heading">
       <div className="shell">
-          <motion.p
-          {...fade(T.eyebrow)}
+        <motion.p
+          data-entrance="" {...fade(T.eyebrow)}
           className="eyebrow flex flex-wrap items-center gap-x-3 gap-y-1"
         >
           <span className="text-ink">{site.name}</span>
@@ -63,12 +66,12 @@ export function Hero() {
         <div className="mt-14 grid grid-cols-1 gap-x-12 gap-y-14 lg:grid-cols-12">
           {/* ---------------------------------------------------------- lede */}
           <div className="lg:col-span-7">
-            <motion.p {...fade(T.lede)} className="prose-lede max-w-[42rem]">
+            <motion.p data-entrance="" {...fade(T.lede)} className="prose-lede max-w-[42rem]">
               {heroLede}
             </motion.p>
 
             <motion.div
-              {...fade(T.cta)}
+              data-entrance="" {...fade(T.cta)}
               className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4"
             >
               <Magnetic>
@@ -122,10 +125,10 @@ export function Hero() {
           </div>
 
           {/* ------------------------------------------------- project index */}
-          <motion.div {...fade(T.index)} className="lg:col-span-4 lg:col-start-9">
-            <p className="eyebrow">Built in 2026</p>
+          <motion.div data-entrance="" {...fade(T.index)} className="lg:col-span-4 lg:col-start-9">
+            <p className="eyebrow">Recent applications</p>
             <ul className="mt-5 border-t border-line">
-              {projects.map((p) => (
+              {index.map((p) => (
                 <li key={p.slug}>
                   <Link
                     href={`/work/${p.slug}/`}
@@ -155,12 +158,16 @@ export function Hero() {
                 </li>
               ))}
             </ul>
+            <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
+              <a className="link-underline hover:text-ink" href="#earlier-work">Earlier case studies</a>
+              <a className="link-underline hover:text-ink" href="#building">More tools</a>
+            </div>
           </motion.div>
         </div>
       </div>
 
       {/* ------------------------------------------------------------ rail */}
-      <motion.div {...fade(T.rail)} className="mt-24 border-y border-line sm:mt-32">
+      <motion.div data-entrance="" {...fade(T.rail)} className="mt-24 border-y border-line sm:mt-32">
         <div className="shell">
           <dl className="grid grid-cols-2 divide-line font-mono text-[0.6875rem] sm:grid-cols-4 sm:divide-x">
             {heroRail.map(([label, value], i) => (

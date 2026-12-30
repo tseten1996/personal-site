@@ -5,7 +5,7 @@ import { projects } from "@/content/projects";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date("2026-08-17");
+  const lastModified = new Date("2026-12-30");
 
   return [
     { url: `${site.url}/`, lastModified, changeFrequency: "monthly", priority: 1 },

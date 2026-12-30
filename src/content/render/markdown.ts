@@ -12,7 +12,7 @@ import { site } from "@/content/site";
 import { projects, getProject, type Project } from "@/content/projects";
 import { roles, education, yearsOfExperience } from "@/content/experience";
 import { focusAreas, stackGroups } from "@/content/focus";
-import { repos, exploring } from "@/content/building";
+import { tools, exploring } from "@/content/building";
 import {
   aboutParagraphs,
   contactLede,
@@ -88,6 +88,16 @@ const focusSection = () =>
 const stackSection = () =>
   stackGroups.map((g) => `- **${g.label}:** ${g.items.join(", ")}`).join("\n");
 
+const toolSection = () =>
+  bullets(tools.map((tool) => {
+    const title = tool.href ? `[${tool.name}](${tool.href})` : `**${tool.name}** (private)`;
+    return `${title} — ${tool.description}`;
+  }));
+
+const projectStats = (p: Project) =>
+  [p.example && `Sample — ${p.example}`, ...p.stats.map((s) => `${s.label} ${s.value}`)]
+    .filter(Boolean).join(" · ");
+
 const projectBrief = (p: Project) =>
   join(
     `### ${p.name}`,
@@ -115,6 +125,8 @@ export const renderIndexMd = () =>
     heroLede,
     `## Selected work (2026)`,
     projects.map(projectBrief).join("\n\n"),
+    `## More tools I’m building`,
+    toolSection(),
     `## Experience`,
     experienceSection(),
     `## Engineering focus`,
@@ -251,7 +263,7 @@ export const renderProjectMd = (slug: string) => {
     `## Key decisions`,
     p.decisions.map((d) => `### ${d.title}\n\n${d.body}`).join("\n\n"),
     `## Current status`,
-    `${p.status}. ${p.stats.map((s) => `${s.label}: ${s.value}`).join(" · ")}. ${
+    `${p.status}. ${projectStats(p)}. ${
       p.sourceNote ?? "Figures verified against the repository on 19 August 2026."
     }`,
     `## Links`,
@@ -272,7 +284,7 @@ export const renderLlmsTxt = () =>
   join(
     `# ${site.name}`,
     `> ${site.role} in ${site.location}, ${yearsOfExperience} years' experience. Builds event-driven Java and Spring Boot services, Python agent orchestration with LangGraph and PydanticAI, and full-stack TypeScript products with React and Angular. Currently at Arch Capital Group.`,
-    `Every page below is also available as Markdown. Figures cited on this site are taken from the repositories they describe; nothing is estimated.`,
+    `Every page below is also available as Markdown. Sample figures describe the scenarios in each demo.`,
     `## Profile`,
     bullets([
       `[About](${abs("/about.md")}): Professional background, engineering philosophy, and what he is currently exploring.`,
@@ -291,7 +303,7 @@ export const renderLlmsTxt = () =>
     ]),
     `## Profiles`,
     bullets([
-      `[GitHub](${site.github}): Public repositories, including Wander.`,
+      `[GitHub](${site.github}): Public repositories, including Casewright Studio and Wander.`,
       `[LinkedIn](${site.linkedin}): Professional profile.`,
     ]),
     `## Contact`,
@@ -299,7 +311,7 @@ export const renderLlmsTxt = () =>
     `## Optional`,
     bullets([
       `[Full site as Markdown](${abs("/llms-full.txt")}): Every section of this site consolidated into one document.`,
-      `[Currently building](${abs("/index.md")}): Repository activity as of August 2026.`,
+      `[Currently building](${abs("/index.md")}): Additional tools for system design, video production and algorithm practice.`,
     ]),
   );
 
@@ -332,7 +344,7 @@ export const renderLlmsFullTxt = () =>
           `**Architecture.** ${p.architecture}`,
           `**Engineering challenges.** ${p.challenges.map((c) => `${c.title}: ${c.body}`).join(" ")}`,
           `**Technologies:** ${p.stack.flatMap((s) => s.items).join(", ")}`,
-          `**Status:** ${p.stats.map((s) => `${s.label} ${s.value}`).join(" · ")}`,
+          `**Status:** ${projectStats(p)}`,
           `**Full case study:** ${abs(`/work/${p.slug}/index.md`)}`,
           p.links.length
             ? `**Links:** ${p.links.map((l) => `${l.label} — ${l.href}`).join(" · ")}`
@@ -341,12 +353,7 @@ export const renderLlmsFullTxt = () =>
       )
       .join("\n\n"),
     `## Currently building`,
-    repos
-      .map(
-        (r) =>
-          `- **${r.name}** (${r.visibility}, ${r.language}, updated ${r.updated}) — ${r.description} ${r.note}${r.href ? ` ${r.href}` : ""}`,
-      )
-      .join("\n"),
+    toolSection(),
     `### Currently exploring`,
     bullets([...exploring]),
     `## Contact`,

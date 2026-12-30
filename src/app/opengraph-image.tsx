@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 import { site } from "@/content/site";
-import { projects } from "@/content/projects";
+import { recentProjects } from "@/content/projects";
 
 export const dynamic = "force-static";
 export const size = { width: 1200, height: 630 };
@@ -70,12 +70,12 @@ export default function OpengraphImage() {
             alignItems: "flex-end",
             borderTop: "1px solid #dedacf",
             paddingTop: 26,
-            fontSize: 22,
+            fontSize: 20,
             color: "#605d50",
           }}
         >
-          <div style={{ display: "flex", gap: 28 }}>
-            {projects.map((p) => (
+          <div style={{ display: "flex", gap: 20 }}>
+            {recentProjects.map((p) => (
               <div key={p.slug} style={{ display: "flex", gap: 10 }}>
                 <span style={{ color: "#b8431f" }}>{p.index}</span>
                 <span style={{ color: "#14130f" }}>{p.name}</span>

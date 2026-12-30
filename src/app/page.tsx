@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { site } from "@/content/site";
 import { SiteHeader } from "@/components/nav/SiteHeader";
+import { recentProjects } from "@/content/projects";
 import { Hero } from "@/components/sections/Hero";
 import { Work } from "@/components/sections/Work";
 import { Experience } from "@/components/sections/Experience";
@@ -42,7 +43,7 @@ export default function Home() {
     <div id="top" className="relative">
       <SiteHeader />
       <main className="relative z-[2]">
-        <Hero />
+        <Hero index={recentProjects.map(({ slug, name, index, kicker }) => ({ slug, name, index, kicker }))} />
         <Work />
         <Experience />
         <Focus />

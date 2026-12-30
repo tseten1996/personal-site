@@ -10,6 +10,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { MaskReveal } from "@/components/ui/MaskReveal";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { SystemTrace } from "@/components/work/SystemTrace";
+import { ProjectExample } from "@/components/work/ProjectBrief";
 import { Field, StackList, StatRow } from "@/components/work/ProjectParts";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -78,7 +79,7 @@ export default async function ProjectPage({ params }: Params) {
       ? { programmingLanguage: project.stack.flatMap((s) => s.items) }
       : {}),
     ...(project.schemaType === "WebApplication"
-      ? { applicationCategory: "TravelApplication", operatingSystem: "Web browser" }
+      ? { applicationCategory: project.slug === "wander" ? "TravelApplication" : "BusinessApplication", operatingSystem: "Web browser" }
       : {}),
     ...(live ? { url: live.href } : {}),
     ...(repo ? { codeRepository: repo.href } : {}),
@@ -132,7 +133,7 @@ export default async function ProjectPage({ params }: Params) {
             ))}
             {project.visibility === "private" ? (
               <span className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-muted">
-                Private repository — no public link
+                Private repository
               </span>
             ) : null}
             <a
@@ -188,7 +189,7 @@ export default async function ProjectPage({ params }: Params) {
 
             <Reveal delay={0.08} className="lg:col-span-4 lg:col-start-9">
               <div className="lg:sticky lg:top-28">
-                <StatRow stats={project.stats} />
+                {project.example ? <ProjectExample project={project} /> : <StatRow stats={project.stats} />}
                 <div className="mt-10">
                   <h2 className="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-muted">
                     Stack
@@ -207,7 +208,7 @@ export default async function ProjectPage({ params }: Params) {
           <div className="shell">
             <Reveal>
               <h2 className="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-muted">
-                How a request moves through it
+                {project.example ? "How it works" : "How a request moves through it"}
               </h2>
             </Reveal>
             <div className="mt-14">

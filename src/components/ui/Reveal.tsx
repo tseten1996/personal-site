@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 import { ease, viewportOnce } from "@/lib/motion";
 
 type Props = {
@@ -21,10 +22,17 @@ export function Reveal({ children, delay = 0, y = 16, className, as = "div" }: P
   const reduced = useReducedMotion();
   const Tag = motion[as];
 
-  if (reduced) return <Tag className={className}>{children}</Tag>;
+  if (reduced) {
+    return (
+      <Tag data-entrance="" className={className} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0 }}>
+        {children}
+      </Tag>
+    );
+  }
 
   return (
     <Tag
+      data-entrance=""
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}

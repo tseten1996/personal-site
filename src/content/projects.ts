@@ -1,3 +1,5 @@
+import { recent } from "./recent";
+
 /**
  * Case studies for work done in 2026. Nothing here is estimated or invented,
  * and each entry records where its claims can be checked:
@@ -9,7 +11,8 @@
  *   write-ups stay at the level of product behaviour and engineering position
  *   and make no claim about internal implementation.
  *
- * `sourceNote` on each project states which of the two applies.
+ * - The recent applications use the repositories and public walkthroughs.
+ *   Their sample figures are drawn from the demos.
  */
 
 export type ProjectStat = { label: string; value: string };
@@ -37,7 +40,9 @@ export type Project = {
   status: string;
   visibility: "public" | "private";
   /** Presentation variant — drives which layout the homepage uses. */
-  layout: "editorial" | "trace" | "grid";
+  layout: "editorial" | "trace" | "grid" | "brief";
+  /** When given, stats describe a specific demo scenario, never production metrics. */
+  example?: string;
   accentSection: "light" | "dark";
   problem: string;
   approach: string;
@@ -58,10 +63,9 @@ export type Project = {
   seoKeywords: string[];
 };
 
-export const projects: Project[] = [
+const earlier: Omit<Project, "index">[] = [
   {
     slug: "wander",
-    index: "01",
     name: "Wander",
     kicker: "Collaborative product · React 19 · Supabase · Workers AI",
     summary:
@@ -173,7 +177,6 @@ export const projects: Project[] = [
   },
   {
     slug: "telos",
-    index: "02",
     name: "Telos",
     kicker: "Developer tooling · TypeScript + SQLite",
     summary:
@@ -281,7 +284,6 @@ export const projects: Project[] = [
   },
   {
     slug: "cashoncash",
-    index: "03",
     name: "CashOnCash",
     kicker: "Real-estate underwriting · Co-founder",
     summary:
@@ -372,7 +374,6 @@ export const projects: Project[] = [
   },
   {
     slug: "payload",
-    index: "04",
     name: "Payload",
     kicker: "Agent monetization · Co-founder",
     summary:
@@ -464,7 +465,6 @@ export const projects: Project[] = [
   },
   {
     slug: "vancrowd",
-    index: "05",
     name: "Vancrowd",
     kicker: "Group paper trading · Nuxt 4 · Supabase · Agent-built",
     summary:
@@ -566,5 +566,13 @@ export const projects: Project[] = [
     ],
   },
 ];
+
+export const projects: Project[] = [...recent, ...earlier].map((project, i) => ({
+  ...project,
+  index: String(i + 1).padStart(2, "0"),
+}));
+
+export const recentProjects = projects.slice(0, recent.length);
+export const earlierProjects = projects.slice(recent.length);
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);

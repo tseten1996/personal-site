@@ -104,6 +104,8 @@ const noScript = strip(read("index.html").replace(/<script[\s\S]*?<\/script>/g, 
 const mustSurvive = [
   "Tenzing Sherpa", "Senior Software Engineer", "Arch Capital Group", "FastSpring",
   "Spring Boot", "Kafka", "React", "TypeScript", "Wander", "Telos",
+  "Casewright Studio", "FlyerProof", "Dockside", "Ratefold", "Crewmate Co",
+  "Systems Lab", "Hidden Margin Studio", "DSA Interview Lab",
   "tashidelektenzing@gmail.com", "University of California, Santa Barbara",
 ];
 const missing = mustSurvive.filter((f) => !noScript.includes(f));

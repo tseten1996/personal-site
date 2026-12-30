@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { motion, useInView } from "motion/react";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 import { ease } from "@/lib/motion";
 
 type Props = {
@@ -38,6 +39,7 @@ export function MaskReveal({ children, delay = 0, className, immediate = false }
   return (
     <span ref={ref} className={`block overflow-hidden pb-[0.14em] ${className ?? ""}`}>
       <motion.span
+        data-entrance=""
         className="block will-change-transform"
         initial={{ y: "110%" }}
         animate={{ y: show ? "0%" : "110%" }}

@@ -19,27 +19,30 @@ them hold their own text.
 | File | Holds |
 |---|---|
 | `site.ts` | Name, role, canonical URL, email, GitHub, LinkedIn, résumé link, SEO keywords, nav items |
-| `projects.ts` | The three 2026 case studies — problem/approach/architecture, decisions, stack, verified stats, architecture trace, per-project schema type |
+| `recent.ts` | Featured applications with public walkthroughs and labeled sample data |
+| `projects.ts` | Shared case study type, earlier projects and the combined project index |
 | `experience.ts` | Roles, highlights, technologies, education |
 | `focus.ts` | The four engineering positions, plus the categorised technology list |
-| `building.ts` | The "currently" repository snapshots and what's being explored |
+| `building.ts` | Additional tools, public links when available and current engineering questions |
 | `about.ts` | Hero headline and lede, professional summary, About prose, contact lede |
 | `crawlers.ts` | Crawler policy — which agents may index, retrieve, or train |
 | `render/markdown.ts` | Every Markdown / llms.txt representation, rendered from the files above |
 
-Adding a fourth project is one entry in `projects.ts`: it appears in the hero
-index, the Selected Work section, the résumé, the sitemap, and gets its own
-`/work/<slug>/` page with structured data. Pick its `layout` (`editorial`,
-`trace`, or `grid`) to control which presentation it uses.
+Add a featured application to `recent.ts` with the `brief` layout and an
+`example` title. The first link opens the public product or repository. The
+hero and social preview show the featured group. Check the social preview
+at 1200 × 630 when names change. Keep earlier projects in `projects.ts`.
+Both groups appear in Selected Work, the résumé and the sitemap. Each
+project has its own `/work/<slug>/` page with structured data.
 
 Components hold no professional facts of their own. `src/content/render/markdown.ts`
 renders the same data into `/llms.txt`, `/llms-full.txt` and the `.md` twins, so
 the HTML and Markdown representations cannot disagree — and `npm run build`
 fails if they do.
 
-**Everything in these files is traceable to the résumé or to a repository.**
-No metric is estimated. Keep it that way — `stats` in particular are real
-commit, migration, package and test counts, verified 19 Aug 2026.
+Use verifiable facts from the résumé, repositories or public product pages.
+For a project with an `example`, the `stats` rows describe the public sample.
+Keep all customer records and personalized review links out of the portfolio.
 
 ## Résumé
 
@@ -61,7 +64,7 @@ a curated map for AI tools and agents:
 | URL | What it is |
 |---|---|
 | `/llms.txt` | Curated map of the highest-value pages, per [llmstxt.org](https://llmstxt.org) |
-| `/llms-full.txt` | The whole site as one Markdown document (~2,700 words) |
+| `/llms-full.txt` | The whole site as one Markdown document |
 | `/index.md` | The homepage |
 | `/about.md`, `/experience.md`, `/engineering.md`, `/contact.md`, `/resume.md` | Section representations |
 | `/work/<slug>/index.md` | Full case study — Overview, Problem, Solution, Architecture, Technologies, Engineering challenges, Key decisions, Status, Links |
